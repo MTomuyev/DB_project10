@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register & Imprint — Uniticket</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container inner">
+      <div class="brand">
+        <img src="img/logo.svg" alt="Uniticket logo" class="logo">
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#events">Events</a>
+        <a href="index.html#about">About</a>
+        <a href="imprint.html" class="active">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="card imprint-section">
+      <h1>Contact</h1>
+
+      <h2>Contact</h2>
+      <p>
+        Uniticket Project — Student Lab Work<br>
+        Email: uniticket at @example.edu<br>
+        Address: Constructor University, Bremen, Germany
+      </p>
+
+      <h2>Disclaimer</h2>
+      <p>
+        This website is student lab work and does not necessarily reflect Constructor University opinions.
+        Constructor University does not endorse this site, nor is it checked by Constructor University regularly,
+        nor is it part of the official Constructor University web presence.
+      </p>
+      <p>
+        For each external link existing on this website, we initially have checked that the target page
+        does not contain contents which is illegal with respect to German jurisdiction. However, as we have no
+        influence on such contents, this may change without our notice. Therefore, we deny any responsibility
+        for the websites referenced through our external links from here.
+      </p>
+      <p>No information conflicting with GDPR is stored on the server.</p>
+      <hr>
+    </section>
+
+   
+    <aside>
+      <div class="card form-card">
+        <h2>Register</h2>
+        <form id="registerForm" autocomplete="off">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" type="text" required placeholder="Your full name">
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" required placeholder="you@example.edu">
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <div class="input-with-button">
+              <input id="reg-password" type="password" minlength="8" required placeholder="Choose a password (min 8 chars)">
+              <button type="button" class="toggle-password" data-target="reg-password">Show</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password2">Confirm Password</label>
+            <input id="reg-password2" type="password" minlength="8" required placeholder="Repeat password">
+          </div>
+
+          <button class="btn" type="submit">Create Account</button>
+        </form>
+      </div>
+
+     
+      <div class="card form-card">
+        <h2>Login</h2>
+        <form id="loginForm" autocomplete="on">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" required placeholder="you@example.edu">
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-with-button">
+              <input id="login-password" type="password" required placeholder="Your password">
+              <button type="button" class="toggle-password" data-target="login-password">Show</button>
+            </div>
+          </div>
+
+          <button class="btn" type="submit">Sign In</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © 2025 Uniticket. All rights reserved. — 
+      <a href="index.html">Home</a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.toggle-password').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (target.type === 'password') {
+          target.type = 'text';
+          btn.textContent = 'Hide';
+        } else {
+          target.type = 'password';
+          btn.textContent = 'Show';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

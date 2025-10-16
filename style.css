@@ -1,0 +1,289 @@
+:root {
+  --primary: #2b65ec;
+  --accent: #5f9ea0;
+  --bg-gradient: linear-gradient(180deg, #f0f4ff 0%, #e0ebf7 100%);
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --card-bg: #ffffff;
+  --radius: 12px;
+  --shadow: 0 6px 16px rgba(43, 101, 236, 0.08);
+  --max-width: 1100px;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+
+.site-header, .header {
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner, .header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+
+.logo {
+  height: 50px;
+}
+
+.main-nav, .nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.main-nav a, .nav a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.main-nav a:hover, .nav a:hover {
+  color: var(--accent);
+}
+
+.main-nav a.active, .nav a.active {
+  color: var(--primary);
+}
+
+.main-nav .register-link {
+  margin-left: 40px;
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.main-nav .register-link:hover {
+  background: var(--accent);
+}
+
+
+.hero {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: var(--text-muted);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+
+.events h2, .about h2 {
+  color: var(--primary);
+  margin-top: 40px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-media {
+  background: var(--accent);
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.card-body {
+  padding: 16px;
+}
+
+.card-body h3 {
+  margin-top: 0;
+  color: var(--text-main);
+}
+
+.card-body p {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--accent);
+}
+
+.btn.small {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+
+.about {
+  background: transparent;
+  text-align: center;
+  padding-bottom: 40px;
+}
+
+.about p {
+  color: var(--text-muted);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+
+.site-footer, .footer {
+  margin-top: 40px;
+  padding: 18px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 28px;
+  padding-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.imprint-section {
+  background: var(--card-bg);
+}
+
+h1, h2 {
+  color: var(--primary);
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+.form-card {
+  background: var(--card-bg);
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #cfd8e3;
+  background: #fdfdfd;
+  font-size: 15px;
+}
+
+.input-with-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-password {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e5ecf5;
+  margin: 18px 0;
+}
+
+
+@media (max-width: 600px) {
+  .header-inner, .header .inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .main-nav, .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
