@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Feedback — Uniticket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card form-card" id="feedbackBox">
+      <h1>Operation Successful</h1>
+      <p>Your data has been successfully submitted.</p>
+      <a class="btn" href="maintenance.html">Back to Maintenance Page</a>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type');
+    document.querySelector('p').textContent = `Your ${type} information has been recorded successfully.`;
+  </script>
+</body>
+</html>
