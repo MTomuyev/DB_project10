@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Search by User Email — Uniticket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>Search Tickets by User Email</h1>
+      <nav><a href="search_main.html">Back to Search Main</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="userSearchForm" class="card form-card">
+      <label>Email</label>
+      <input type="email" id="email" required placeholder="you@example.edu">
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('userSearchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      window.location.href = `search_user_results.html?email=${encodeURIComponent(email)}`;
+    });
+  </script>
+</body>
+</html>

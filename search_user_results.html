@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>User Search Results — Uniticket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card form-card">
+      <h2>User Ticket Results</h2>
+      <ul id="userResults"></ul>
+      <a class="btn" href="search_user.html">Back</a>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get('email');
+
+    const data = {
+      "bashir@example.edu": [
+        {ticket: "VIP — Halloween Party", price: 20},
+        {ticket: "Standard — Film Night", price: 10}
+      ],
+      "ali@example.edu": [
+        {ticket: "VIP — Xmas Party", price: 25}
+      ]
+    };
+
+    const list = document.getElementById('userResults');
+    const tickets = data[email.toLowerCase()];
+    if(!tickets) {
+      list.innerHTML = "<li>No tickets found for this user.</li>";
+    } else {
+      tickets.forEach((t, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${t.ticket} — ${t.price}€
+        <a href="user_detail.html?email=${encodeURIComponent(email)}&ticket=${encodeURIComponent(t.ticket)}">View Details</a>`;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

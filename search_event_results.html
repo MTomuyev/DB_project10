@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Event Search Results — Uniticket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card form-card">
+      <h2>Event Search Results</h2>
+      <ul id="resultsList"></ul>
+      <a class="btn" href="search_event.html">Back</a>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name')?.toLowerCase();
+
+    const events = [
+      {id: 1, name: 'Halloween Party', type: 'VIP', price: 20, location: 'Tos Place'},
+      {id: 2, name: 'Film Night', type: 'Standard', price: 10, location: 'Nordmetall'},
+      {id: 3, name: 'Xmas Party', type: 'VIP', price: 25, location: 'SCC'}
+    ];
+
+    const found = events.filter(e => e.name.toLowerCase().includes(name));
+
+    const list = document.getElementById('resultsList');
+    if(found.length === 0) {
+      list.innerHTML = "<li>No results found.</li>";
+    } else {
+      found.forEach(e => {
+        const li = document.createElement('li');
+        li.innerHTML = `${e.name} — ${e.type} — ${e.price}€ 
+        <a href="event_detail.html?id=${e.id}">View Details</a>`;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

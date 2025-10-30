@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>User Detail — Uniticket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card form-card" id="detailBox"></div>
+    <a class="btn" href="search_user_results.html">Back</a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get('email');
+    const ticket = params.get('ticket');
+    document.getElementById('detailBox').innerHTML = `
+      <h2>User Ticket Detail</h2>
+      <p>Email: ${email}</p>
+      <p>Ticket: ${ticket}</p>
+      <p>Status: Confirmed</p>
+    `;
+  </script>
+</body>
+</html>

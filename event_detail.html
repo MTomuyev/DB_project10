@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Event Detail — Uniticket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card form-card" id="eventDetail"></div>
+    <a class="btn" href="search_event_results.html">Back to Results</a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id'));
+    const events = [
+      {id: 1, name: 'Halloween Party', type: 'VIP', price: 20, location: 'Tos Place', date: '28.10.2025'},
+      {id: 2, name: 'Film Night', type: 'Standard', price: 10, location: 'Nordmetall', date: '15.11.2025'},
+      {id: 3, name: 'Xmas Party', type: 'VIP', price: 25, location: 'SCC', date: '24.12.2025'}
+    ];
+    const event = events.find(e => e.id === id);
+    document.getElementById('eventDetail').innerHTML = `
+      <h2>${event.name}</h2>
+      <p>Type: ${event.type}</p>
+      <p>Price: ${event.price}€</p>
+      <p>Location: ${event.location}</p>
+      <p>Date: ${event.date}</p>
+    `;
+  </script>
+</body>
+</html>
