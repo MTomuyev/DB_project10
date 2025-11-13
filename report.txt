@@ -1,0 +1,9 @@
+Assignment 8: Web Log Evaluation
+
+Total Requests: 0
+Total Errors (4xx/5xx): 0
+
+Page Access Frequency:
+---------------------------------------------
+
+Report generated successfully.
